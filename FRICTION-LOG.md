@@ -13,7 +13,7 @@ ENTRY 2: the error message reads backwards
 What I did: changed the group in control 1 to EXAMPLE.WEB.ACESS (on purpose, tutorial step 3)
 What I expected: the error to say clearly that ACESS is wrong
 What happened: it said invalid value ["EXAMPLE.WEB.ACCESS"], so it called the correct name "invalid", and the real typo was hidden inside list.Contains("EXAMPLE.WEB.ACESS"). There was also no "did you mean ACCESS?" hint.
-Status: not reported by me. #678 is already redesigning Gemara's error messages, and the tutorial explains this one.
+Status: not reported yet. [gemara#678](https://github.com/gemaraproj/gemara/issues/678) made duplicate-id errors easier to read, but not this group error. The tutorial explains this one.
 
 ENTRY 3: same name in 3 places
 What I did: changed the group id instead of the control's group
