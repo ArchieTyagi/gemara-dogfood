@@ -1,0 +1,70 @@
+metadata:
+  id: GEMARA.ONBOARDING.EVAL.PR723
+  type: EvaluationLog
+  gemara-version: "v1.6.0"
+  version: "0.1.0"
+  description: CI controls checked by hand against gemaraproj/gemara PR 723 (commit d3a6c56)
+  author:
+    id: archie-tyagi
+    name: Archi Tyagi
+    type: Human
+  mapping-references:
+    - id: GEMARA.ONBOARDING.CTL
+      title: Gemara contributor CI controls
+      version: "0.1.0"
+result: Passed
+target:
+  id: gemara-pr-723
+  name: gemaraproj/gemara pull request 723
+  type: Software
+evaluations:
+  - name: schema changes are tested with fixtures
+    control:
+      reference-id: GEMARA.ONBOARDING.CTL
+      entry-id: GEMARA.CTL01
+    result: Passed
+    message: make test passes and the new pattern has a passing and a failing fixture
+    assessment-logs:
+      - requirement:
+          reference-id: GEMARA.ONBOARDING.CTL
+          entry-id: GEMARA.CTL01.AR01
+        description: make test MUST pass on the pull request.
+        result: Passed
+        message: All test packages report ok with CUE v0.15.4.
+        applicability: [schema-pr]
+        steps:
+          - make test
+        steps-executed: 1
+        start: 2026-12-12T07:31:00Z
+        end: 2026-12-12T07:32:00Z
+      - requirement:
+          reference-id: GEMARA.ONBOARDING.CTL
+          entry-id: GEMARA.CTL01.AR02
+        description: Every new or changed constraint MUST have at least one fixture that passes and one that fails, each listed in test/test-data/fixtures.yaml.
+        result: Passed
+        message: good-metadata-gemara-version-prerelease.yaml passes and bad-metadata-gemara-version-leading-zero.yaml fails, both listed in fixtures.yaml.
+        applicability: [schema-pr]
+        steps:
+          - check fixtures.yaml rows for the changed constraint
+        steps-executed: 1
+        start: 2026-12-12T07:30:00Z
+        end: 2026-12-12T07:31:00Z
+  - name: breaking changes are caught before release
+    control:
+      reference-id: GEMARA.ONBOARDING.CTL
+      entry-id: GEMARA.CTL02
+    result: Passed
+    message: breaking-check passes because the change has an .oasdiff-allow entry with a comment
+    assessment-logs:
+      - requirement:
+          reference-id: GEMARA.ONBOARDING.CTL
+          entry-id: GEMARA.CTL02.AR01
+        description: make breaking-check MUST pass, or every change it reports MUST have an entry in .oasdiff-allow with a comment explaining why it is okay.
+        result: Passed
+        message: The entry request-property-pattern-added Metadata is allowlisted with a comment, and breaking-check exits 0 against the v1.6.0 baseline.
+        applicability: [schema-pr]
+        steps:
+          - breaking-check against the v1.6.0 openapi.yaml release asset
+        steps-executed: 1
+        start: 2026-12-12T07:32:00Z
+        end: 2026-12-12T07:33:00Z

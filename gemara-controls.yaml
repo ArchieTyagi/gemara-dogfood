@@ -1,0 +1,55 @@
+metadata:
+  id: GEMARA.ONBOARDING.CTL
+  type: ControlCatalog
+  gemara-version: "v1.6.0"
+  version: "0.1.0"
+  description: CI checks that stop the Gemara schema failure modes
+  author:
+    id: archie-tyagi
+    name: Archi Tyagi
+    type: Human
+  mapping-references:
+    - id: GEMARA.ONBOARDING.THR
+      title: Gemara newcomer failure modes
+      version: "0.1.0"
+  applicability-groups:
+    - id: schema-pr
+      title: Schema pull request
+      description: A pull request that changes a .cue schema file, not one that only changes the README.
+
+title: Gemara contributor CI controls
+
+groups:
+  - id: CI
+    title: CI checks
+    description: Checks that run automatically on a schema PR before it is allowed to merge.
+
+controls:
+  - id: GEMARA.CTL01
+    title: Schema changes are tested with fixtures
+    objective: Every schema change is checked against files that should pass and files that should fail, so if a rule is too loose or too strict it gets caught before merge.
+    group: CI
+    threats:
+      - reference-id: GEMARA.ONBOARDING.THR
+        entries:
+          - reference-id: GEMARA.THR03
+    assessment-requirements:
+      - id: GEMARA.CTL01.AR01
+        text: make test MUST pass on the pull request.
+        applicability: [schema-pr]
+      - id: GEMARA.CTL01.AR02
+        text: Every new or changed constraint MUST have at least one fixture that passes and one that fails, each listed in test/test-data/fixtures.yaml.
+        applicability: [schema-pr]
+
+  - id: GEMARA.CTL02
+    title: Breaking changes are caught before release
+    objective: A schema change that would reject the files accepted by the current v1 release is either blocked or approved on purpose.
+    group: CI
+    threats:
+      - reference-id: GEMARA.ONBOARDING.THR
+        entries:
+          - reference-id: GEMARA.THR04
+    assessment-requirements:
+      - id: GEMARA.CTL02.AR01
+        text: make breaking-check MUST pass, or every change it reports MUST have an entry in .oasdiff-allow with a comment explaining why it is okay.
+        applicability: [schema-pr]

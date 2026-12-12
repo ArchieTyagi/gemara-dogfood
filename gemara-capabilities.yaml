@@ -1,0 +1,36 @@
+metadata:
+  id: GEMARA.ONBOARDING.CAP
+  type: CapabilityCatalog
+  gemara-version: "v1.6.0"
+  version: "0.1.0"
+  description: What Gemara gives a new user and a new contributor
+  author:
+    id: archie-tyagi
+    name: Archi Tyagi
+    type: Human
+
+title: Gemara newcomer capabilities
+
+groups:
+  - id: ONBOARDING
+    title: Onboarding
+    description: "Things that help a new person start using Gemara."
+  - id: CONTRIBUTING
+    title: Contributing
+    description: "Things that help a new contributor change Gemara safely."
+
+capabilities:
+  - id: GEMARA.CAP01
+    title: First tutorial
+    description: "Teaches a newcomer to write and check their first control catalog."
+    group: ONBOARDING
+
+  - id: GEMARA.CAP02
+    title: Schema validation
+    description: "Checks a Gemara file with cue vet and shows errors with the line number."
+    group: ONBOARDING
+
+  - id: GEMARA.CAP03
+    title: Schema checks in CI
+    description: "Schema checks run in CI on every schema PR, which helps a new contributor contribute safely."
+    group: CONTRIBUTING

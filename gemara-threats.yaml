@@ -1,0 +1,64 @@
+metadata:
+  id: GEMARA.ONBOARDING.THR
+  type: ThreatCatalog
+  gemara-version: "v1.6.0"
+  version: "0.1.0"
+  description: Ways a newcomer can get stuck in their first hour with Gemara
+  author:
+    id: archie-tyagi
+    name: Archi Tyagi
+    type: Human
+  mapping-references:
+    - id: GEMARA.ONBOARDING.CAP
+      title: Gemara newcomer capabilities
+      version: "0.1.0"
+
+title: Gemara newcomer failure modes
+
+groups:
+  - id: DOCS
+    title: Documentation
+    description: Problems in the docs that confuse a new person.
+  - id: SCHEMA
+    title: Schema
+    description: Problems in the schemas or their checks.
+
+threats:
+  - id: GEMARA.THR01
+    title: Optional step that is not really optional
+    description: The control catalog guide says the threat step is optional, but later it expects a threat catalog
+     to already exist, so a newcomer gets stuck.
+    group: DOCS
+    capabilities:
+      - reference-id: GEMARA.ONBOARDING.CAP
+        entries:
+          - reference-id: GEMARA.CAP01
+
+  - id: GEMARA.THR02
+    title: Error message hides the real mistake
+    description: When a group name has a typo, the error calls the correct name "invalid value" and hides the real typo 
+      inside list.Contains, so a newcomer looks at the wrong value.
+    group: DOCS
+    capabilities:
+      - reference-id: GEMARA.ONBOARDING.CAP
+        entries:
+          - reference-id: GEMARA.CAP02
+
+  - id: GEMARA.THR03
+    title: gemara-version accepts any text
+    description: gemara-version accepts any text, even words like apple or lion, so a file can put anything as its version and still pass cue vet and the repo's tests.
+    group: SCHEMA
+    capabilities:
+      - reference-id: GEMARA.ONBOARDING.CAP
+        entries:
+          - reference-id: GEMARA.CAP02
+          - reference-id: GEMARA.CAP03
+
+  - id: GEMARA.THR04
+    title: a new stricter rule makes old files fail
+    description: a file that passed on v1.6.0 previously with gemara-version apple can fail after a stricter rule ships in a later v1 release, so people's working files break after an update.
+    group: SCHEMA
+    capabilities:
+      - reference-id: GEMARA.ONBOARDING.CAP
+        entries:
+          - reference-id: GEMARA.CAP03
