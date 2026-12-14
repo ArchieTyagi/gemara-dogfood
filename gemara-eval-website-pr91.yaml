@@ -1,0 +1,39 @@
+metadata:
+  id: GEMARA.ONBOARDING.EVAL.WEBSITE.PR91
+  type: EvaluationLog
+  gemara-version: "v1.6.0"
+  version: "0.1.0"
+  description: Docs control checked by hand against gemaraproj/website PR 91
+  author:
+    id: archie-tyagi
+    name: Archi Tyagi
+    type: Human
+  mapping-references:
+    - id: GEMARA.ONBOARDING.CTL
+      title: Gemara contributor CI controls
+      version: "0.2.0"
+result: Passed
+target:
+  id: website-pr-91
+  name: gemaraproj/website pull request 91
+  type: Software
+evaluations:
+  - name: optional steps say what to do when skipped
+    control:
+      reference-id: GEMARA.ONBOARDING.CTL
+      entry-id: GEMARA.CTL03
+    result: Passed
+    message: the control catalog guide now says what to do if you skip the threat assessment
+    assessment-logs:
+      - requirement:
+          reference-id: GEMARA.ONBOARDING.CTL
+          entry-id: GEMARA.CTL03.AR01
+        description: When a guide marks a step as optional, it MUST say what to do if the reader skips it.
+        result: Passed
+        message: The guide says to leave out the threat catalog entry in metadata.mapping-references and the threats field on each control.
+        applicability: [docs-pr]
+        steps:
+          - read the changed guide in PR 91
+        steps-executed: 1
+        start: 2026-12-12T15:40:00Z
+        end: 2026-12-12T15:45:00Z

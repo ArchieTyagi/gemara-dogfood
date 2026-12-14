@@ -1,0 +1,39 @@
+metadata:
+  id: GEMARA.ONBOARDING.EVAL.V160.ERRORS
+  type: EvaluationLog
+  gemara-version: "v1.6.0"
+  version: "0.1.0"
+  description: Error message control checked by hand against Gemara v1.6.0
+  author:
+    id: archie-tyagi
+    name: Archi Tyagi
+    type: Human
+  mapping-references:
+    - id: GEMARA.ONBOARDING.CTL
+      title: Gemara contributor CI controls
+      version: "0.2.0"
+result: Failed
+target:
+  id: gemara-v1.6.0
+  name: gemaraproj/gemara v1.6.0
+  type: Software
+evaluations:
+  - name: errors name your wrong value
+    control:
+      reference-id: GEMARA.ONBOARDING.CTL
+      entry-id: GEMARA.CTL04
+    result: Failed
+    message: a wrong group name is reported with the correct list as the invalid value
+    assessment-logs:
+      - requirement:
+          reference-id: GEMARA.ONBOARDING.CTL
+          entry-id: GEMARA.CTL04.AR01
+        description: When a value must be one of a list of names (like a group id), the error MUST name the reader's wrong value as the invalid one, not the list of correct names.
+        result: Failed
+        message: With group CII instead of CI, cue vet says invalid value ["CI"] (does not satisfy list.Contains("CII")), so the correct name is called invalid. The line number of the typo is shown.
+        applicability: [schema-pr]
+        steps:
+          - change a control's group to CII and run cue vet against v1.6.0
+        steps-executed: 1
+        start: 2026-12-12T14:08:00Z
+        end: 2026-12-12T14:09:00Z

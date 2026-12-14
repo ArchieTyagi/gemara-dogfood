@@ -8,8 +8,10 @@ I found Gemara through Privateer.
 
 - gemara-capabilities.yaml: 3 things Gemara gives a new user and a new contributor
 - gemara-threats.yaml: 4 things that can go wrong
-- gemara-controls.yaml: 2 CI checks that stop the schema problems
-- gemara-eval-pr723.yaml: the report card for gemaraproj/gemara PR #723
+- gemara-controls.yaml: 4 checks (CI and review) that stop all 4 problems
+- gemara-eval-pr723.yaml: the report card for gemaraproj/gemara PR #723 (passed)
+- gemara-eval-website-pr91.yaml: the report card for gemaraproj/website PR #91 (passed)
+- gemara-eval-v1.6.0-errors.yaml: the report card for Gemara v1.6.0 error messages (failed, a real gap)
 
 ## How to check them
 
@@ -19,6 +21,5 @@ Check each file with cue vet against Gemara v1.6.0, for example:
 
 ## What's missing
 
-- THR01 and THR02 (the docs problems) have no controls yet. That's what I'd add next.
 - There is no guidance catalog or policy yet.
 - The evaluation log was made by hand, not by CI.

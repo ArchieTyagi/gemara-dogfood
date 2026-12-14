@@ -2,8 +2,8 @@ metadata:
   id: GEMARA.ONBOARDING.CTL
   type: ControlCatalog
   gemara-version: "v1.6.0"
-  version: "0.1.0"
-  description: CI checks that stop the Gemara schema failure modes
+  version: "0.2.0"
+  description: CI and review checks that stop the Gemara failure modes
   author:
     id: archie-tyagi
     name: Archi Tyagi
@@ -16,6 +16,9 @@ metadata:
     - id: schema-pr
       title: Schema pull request
       description: A pull request that changes a .cue schema file, not one that only changes the README.
+    - id: docs-pr
+      title: Docs pull request
+      description: A pull request that changes a guide or tutorial on the Gemara website.
 
 title: Gemara contributor CI controls
 
@@ -23,6 +26,9 @@ groups:
   - id: CI
     title: CI checks
     description: Checks that run automatically on a schema PR before it is allowed to merge.
+  - id: DOCS
+    title: Docs checks
+    description: Checks a reviewer does on a docs PR before it is allowed to merge.
 
 controls:
   - id: GEMARA.CTL01
@@ -52,4 +58,30 @@ controls:
     assessment-requirements:
       - id: GEMARA.CTL02.AR01
         text: make breaking-check MUST pass, or every change it reports MUST have an entry in .oasdiff-allow with a comment explaining why it is okay.
+        applicability: [schema-pr]
+
+  - id: GEMARA.CTL03
+    title: Optional steps say what to do when skipped
+    objective: A reader who skips an optional step can still finish the guide.
+    group: DOCS
+    threats:
+      - reference-id: GEMARA.ONBOARDING.THR
+        entries:
+          - reference-id: GEMARA.THR01
+    assessment-requirements:
+      - id: GEMARA.CTL03.AR01
+        text: When a guide marks a step as optional, it MUST say what to do if the reader skips it.
+        applicability: [docs-pr]
+
+  - id: GEMARA.CTL04
+    title: Errors name your wrong value
+    objective: When a name doesn't match, the error helps the reader find their own typo.
+    group: CI
+    threats:
+      - reference-id: GEMARA.ONBOARDING.THR
+        entries:
+          - reference-id: GEMARA.THR02
+    assessment-requirements:
+      - id: GEMARA.CTL04.AR01
+        text: When a value must be one of a list of names (like a group id), the error MUST name the reader's wrong value as the invalid one, not the list of correct names.
         applicability: [schema-pr]
