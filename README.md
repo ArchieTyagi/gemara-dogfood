@@ -22,4 +22,4 @@ Check each file with cue vet against Gemara v1.6.0, for example:
 ## What's missing
 
 - There is no guidance catalog or policy yet.
-- The evaluation log was made by hand, not by CI.
+- The evaluation logs were made by hand, not by CI.
