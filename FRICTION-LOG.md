@@ -2,6 +2,15 @@
 
 Things that confused me or slowed me down while using and contributing to Gemara.
 
+- Who: Archi Tyagi (ArchieTyagi)
+- When: December 2026
+- Setup: macOS 27.2.1, go1.26.5, CUE v0.18.0 (and CUE v0.15.4 for the repo checks, see entry 7)
+- Gemara: v1.6.0 and main
+
+## Scenario 1: as a new user, write my first control catalog
+
+I followed the first tutorial, then the control catalog guide. Entries 1 to 5.
+
 ENTRY 1: cue not found after installing
 What I did: installed CUE, then typed cue version
 What I expected: to see the version
@@ -32,6 +41,10 @@ What I expected: to follow it step by step
 What happened: it says the threat assessment is optional, but the example already uses a threat catalog (SEC.SLAM.CM.THR), so I didn't know where it came from
 Status: I reported it as [website#88](https://github.com/gemaraproj/website/issues/88) and fixed it in [website#91](https://github.com/gemaraproj/website/pull/91).
 
+## Scenario 2: as a new contributor, change a schema and get it reviewed
+
+I compared Privateer output with the tutorial, then made a schema change (gemara PR #723) and ran all the repo checks. Entries 6 to 8.
+
 ENTRY 6: Privateer and the tutorial write gemara-version differently
 What I did: ran Privateer and compared its evaluation log with the tutorial
 What I expected: the same version format
@@ -50,3 +63,9 @@ What I did: ran make breaking-check for PR #723
 What happened: "gh: command not found", and CONTRIBUTING doesn't mention gh
 Fix: downloaded openapi.yaml from the v1.6.0 release by hand and ran the breaking-check command directly
 Status: not reported, small.
+
+## Ranked by severity
+
+- High: entry 6 (wrong data passes the checks silently, fixed in gemara PR #723) and entry 5 (a newcomer can't finish the guide, fixed in website PR #91)
+- Medium: entry 2 (the error points the wrong way, but shows the line number; not reported yet) and entry 7 (blocks contributors, has a workaround, tracked in #666)
+- Low: entries 3, 4, 8 and 1 (small, or correct behavior that could be explained better)
