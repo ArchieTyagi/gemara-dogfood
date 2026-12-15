@@ -64,8 +64,13 @@ What happened: "gh: command not found", and CONTRIBUTING doesn't mention gh
 Fix: downloaded openapi.yaml from the v1.6.0 release by hand and ran the breaking-check command directly
 Status: not reported, small.
 
+ENTRY 9: the SDK is one schema version behind
+What I did: traced why Privateer writes gemara-version v1.5.0
+What happened: Privateer uses go-gemara, and go-gemara builds its types from SPECVERSION := v1.5.0 in its Makefile, while the latest Gemara release is v1.6.0 and main is already ahead. Its README also says the types come from gemaraproj/gemara@v0.
+Status: not reported. The lag looks known (see go-gemara PR #179), and the README line is small.
+
 ## Ranked by severity
 
 - High: entry 6 (wrong data passes the checks silently, fixed in gemara PR #723) and entry 5 (a newcomer can't finish the guide, fixed in website PR #91)
 - Medium: entry 2 (the error points the wrong way, but shows the line number; not reported yet) and entry 7 (blocks contributors, has a workaround, tracked in #666)
-- Low: entries 3, 4, 8 and 1 (small, or correct behavior that could be explained better)
+- Low: entries 3, 4, 8, 9 and 1 (small, or correct behavior that could be explained better)
