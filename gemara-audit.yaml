@@ -27,6 +27,10 @@ metadata:
       title: Evaluation log for v1.6.0 error messages
       version: "0.1.0"
       url: https://github.com/ArchieTyagi/gemara-dogfood/blob/main/gemara-eval-v1.6.0-errors.yaml
+    - id: GEMARA.ONBOARDING.EVAL.AUTO
+      title: Evaluation log written by evaluate.py
+      version: "0.1.0"
+      url: https://github.com/ArchieTyagi/gemara-dogfood/blob/main/gemara-eval-auto.yaml
 
 target:
   id: gemaraproj-gemara
@@ -42,7 +46,7 @@ owner:
     - name: Gemara maintainers
       affiliation: OpenSSF
 
-summary: The fixture and docs checks held on the pull requests I evaluated. The error message check failed on v1.6.0. The breaking-check control has no evaluation log yet, so this audit can't say it holds.
+summary: The fixture and docs checks held on the pull requests I evaluated. The error message check failed on v1.6.0, by hand and again in the automatic run (filed as gemara issue 767). The breaking-check control is only partly checked, because the automatic run reads .oasdiff-allow but doesn't run breaking-check itself.
 
 criteria:
   - reference-id: GEMARA.ONBOARDING.POL
@@ -104,10 +108,17 @@ results:
         required: true
 
   - id: AR-CTL02
-    title: Breaking-check control not evaluated yet
+    title: Breaking-check control only partly checked
     type: Observation
-    description: There is no evaluation log for CTL02 yet. The next step is to have CI write one automatically on each schema pull request.
+    description: evaluate.py found that every .oasdiff-allow entry on main has a comment above it. It doesn't run make breaking-check itself, because that needs a GitHub token, so this audit can't say the whole control holds.
     criteria-reference:
       reference-id: GEMARA.ONBOARDING.CTL
       entries:
         - reference-id: GEMARA.CTL02
+    evidence:
+      - id: EV-AUTO-CTL02
+        type: EvaluationLog
+        description: Automatic evaluation log, CTL02.AR01 Passed with Medium confidence
+        collected-at: 2026-12-16T18:45:00Z
+        source:
+          reference-id: GEMARA.ONBOARDING.EVAL.AUTO

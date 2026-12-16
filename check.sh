@@ -14,5 +14,6 @@ check Policy            gemara-policy.yaml
 check EvaluationLog     gemara-eval-pr723.yaml
 check EvaluationLog     gemara-eval-website-pr91.yaml
 check EvaluationLog     gemara-eval-v1.6.0-errors.yaml
+check EvaluationLog     gemara-eval-auto.yaml
 check AuditLog          gemara-audit.yaml
 exit $fail

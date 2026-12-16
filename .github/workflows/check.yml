@@ -2,6 +2,9 @@ name: check
 on:
   push:
   pull_request:
+  schedule:
+    - cron: "0 10 * * 1"
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -16,3 +19,26 @@ jobs:
         run: go install cuelang.org/go/cmd/cue@v0.18.0 && echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
       - name: cue vet every Gemara file against v1.6.0
         run: ./check.sh
+  evaluate-gemara-main:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: gemaraproj/gemara
+          path: gemara
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+      - name: install cue
+        run: go install cuelang.org/go/cmd/cue@v0.18.0 && echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+      - name: write the evaluation log
+        run: python3 evaluate.py gemara gemara-eval-auto.yaml
+      - name: check the log is valid Gemara
+        run: cue vet -c -d '#EvaluationLog' github.com/gemaraproj/gemara@v1.6.0 gemara-eval-auto.yaml
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gemara-eval-auto
+          path: gemara-eval-auto.yaml
+          retention-days: 90

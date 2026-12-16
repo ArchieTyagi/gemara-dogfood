@@ -1,0 +1,100 @@
+metadata:
+  id: "GEMARA.ONBOARDING.EVAL.AUTO"
+  type: "EvaluationLog"
+  gemara-version: "v1.6.0"
+  version: "0.1.0"
+  description: "CI controls checked automatically by evaluate.py against gemaraproj/gemara at dfa12cb"
+  author:
+    id: "evaluate-py"
+    name: "evaluate.py"
+    type: "Software"
+  mapping-references:
+    - id: "GEMARA.ONBOARDING.CTL"
+      title: "Gemara contributor CI controls"
+      version: "0.2.0"
+result: "Failed"
+target:
+  id: "gemara-dfa12cb"
+  name: "gemaraproj/gemara at dfa12cb"
+  type: "Software"
+  uri: "https://github.com/gemaraproj/gemara"
+evaluations:
+  - name: "schema changes are tested with fixtures"
+    control:
+      reference-id: "GEMARA.ONBOARDING.CTL"
+      entry-id: "GEMARA.CTL01"
+    result: "Needs Review"
+    message: "GEMARA.CTL01.AR01: Passed; GEMARA.CTL01.AR02: Needs Review"
+    assessment-logs:
+      - requirement:
+          reference-id: "GEMARA.ONBOARDING.CTL"
+          entry-id: "GEMARA.CTL01.AR01"
+        description: "make test MUST pass on the pull request."
+        result: "Passed"
+        message: "make test exited 0."
+        applicability:
+          - "schema-pr"
+        steps:
+          - "make test"
+        steps-executed: 1
+        start: "2026-12-16T18:34:37Z"
+        end: "2026-12-16T18:34:48Z"
+        confidence-level: "High"
+      - requirement:
+          reference-id: "GEMARA.ONBOARDING.CTL"
+          entry-id: "GEMARA.CTL01.AR02"
+        description: "Every new or changed constraint MUST have at least one fixture that passes and one that fails, each listed in test/test-data/fixtures.yaml."
+        result: "Needs Review"
+        message: "A script can't tell which constraints a pull request changed, so a reviewer has to check the fixtures."
+        applicability:
+          - "schema-pr"
+        steps:
+          - "left for a reviewer"
+        steps-executed: 1
+        start: "2026-12-16T18:34:48Z"
+        end: "2026-12-16T18:34:48Z"
+  - name: "breaking changes are caught before release"
+    control:
+      reference-id: "GEMARA.ONBOARDING.CTL"
+      entry-id: "GEMARA.CTL02"
+    result: "Passed"
+    message: "GEMARA.CTL02.AR01: Passed"
+    assessment-logs:
+      - requirement:
+          reference-id: "GEMARA.ONBOARDING.CTL"
+          entry-id: "GEMARA.CTL02.AR01"
+        description: "make breaking-check MUST pass, or every change it reports MUST have an entry in .oasdiff-allow with a comment explaining why it is okay."
+        result: "Passed"
+        message: "Every .oasdiff-allow entry has a comment above it (this step does not run breaking-check itself)."
+        applicability:
+          - "schema-pr"
+        steps:
+          - "read .oasdiff-allow"
+          - "check each block of entries starts with a comment"
+        steps-executed: 2
+        start: "2026-12-16T18:34:48Z"
+        end: "2026-12-16T18:34:48Z"
+        confidence-level: "Medium"
+  - name: "errors name your wrong value"
+    control:
+      reference-id: "GEMARA.ONBOARDING.CTL"
+      entry-id: "GEMARA.CTL04"
+    result: "Failed"
+    message: "GEMARA.CTL04.AR01: Failed"
+    assessment-logs:
+      - requirement:
+          reference-id: "GEMARA.ONBOARDING.CTL"
+          entry-id: "GEMARA.CTL04.AR01"
+        description: "When a value must be one of a list of names (like a group id), the error MUST name the reader's wrong value as the invalid one, not the list of correct names."
+        result: "Failed"
+        message: "The error calls the declared groups the invalid value: _groupValidation.\"0\": invalid value [\"CI\",\"DOCS\"] (does not satisfy list.Contains(\"CII\")):"
+        applicability:
+          - "schema-pr"
+        steps:
+          - "copy gemara-controls.yaml and change the first group CI to CII"
+          - "cue vet -c -d '#ControlCatalog' github.com/gemaraproj/gemara@v1.6.0 on the copy"
+          - "read the first line of the error"
+        steps-executed: 3
+        start: "2026-12-16T18:34:48Z"
+        end: "2026-12-16T18:34:48Z"
+        confidence-level: "High"
