@@ -1,0 +1,57 @@
+title: Gemara project objectives (my draft)
+type: Best Practice
+metadata:
+  id: GEMARA.ONBOARDING.GDN
+  type: GuidanceCatalog
+  gemara-version: "v1.6.0"
+  version: "0.1.0"
+  description: What I think the Gemara project is trying to achieve, written from my own newcomer experience. A draft to agree on with the maintainers.
+  author:
+    id: archie-tyagi
+    name: Archi Tyagi
+    type: Human
+
+groups:
+  - id: STABILITY
+    title: Stable specification
+    description: People who build on Gemara can trust that the spec and its tools agree and don't change under them.
+  - id: ONBOARDING
+    title: Easy to start
+    description: A newcomer can go from the docs to a valid artifact without help.
+
+guidelines:
+  - id: GEMARA.GDN01
+    title: Every part of the project follows the same spec version
+    objective: The schemas, the SDKs, the MCP server, the website and the test fixtures all name and follow the current Gemara release.
+    group: STABILITY
+    rationale:
+      importance: When one part lags behind, artifacts that one tool writes can't be trusted by another.
+      goals:
+        - Privateer, go-gemara, gemara-python and gemara-mcp all write the current gemara-version
+    statements:
+      - id: GEMARA.GDN01.01
+        text: A tool that writes Gemara artifacts should write the gemara-version it was actually built against.
+
+  - id: GEMARA.GDN02
+    title: Changes inside a major version don't break existing artifacts by surprise
+    objective: A file that was valid on the last v1 release is still valid, or the change is approved on purpose and written down.
+    group: STABILITY
+    statements:
+      - id: GEMARA.GDN02.01
+        text: A stricter rule inside v1 should come with fixtures and a reviewed breaking-check exception.
+
+  - id: GEMARA.GDN03
+    title: The docs get a newcomer to a valid artifact
+    objective: Someone new can follow the guides, including the optional steps, and end with a file that passes cue vet.
+    group: ONBOARDING
+    statements:
+      - id: GEMARA.GDN03.01
+        text: Every optional step should say what to do if you skip it.
+
+  - id: GEMARA.GDN04
+    title: Errors help a newcomer find their own mistake
+    objective: When validation fails, the message names the value the user got wrong and where it is.
+    group: ONBOARDING
+    statements:
+      - id: GEMARA.GDN04.01
+        text: An error about a wrong reference should show the user's value as the invalid one.
