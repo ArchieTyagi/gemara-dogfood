@@ -1,0 +1,95 @@
+metadata:
+  id: GEMARA.ONBOARDING.POL
+  type: Policy
+  gemara-version: "v1.6.0"
+  version: "0.1.0"
+  description: A proposed policy that adopts my Gemara contributor CI controls for schema and docs pull requests
+  author:
+    id: archie-tyagi
+    name: Archi Tyagi
+    type: Human
+  mapping-references:
+    - id: GEMARA.ONBOARDING.CTL
+      title: Gemara contributor CI controls
+      version: "0.2.0"
+
+title: Gemara contributor checks policy (proposed)
+
+contacts:
+  responsible:
+    - name: Archi Tyagi
+      social: github.com/ArchieTyagi
+  accountable:
+    - name: Gemara maintainers
+      affiliation: OpenSSF
+  informed:
+    - name: Gemara contributors
+
+scope:
+  in:
+    technologies:
+      - gemaraproj/gemara schema pull requests
+      - gemaraproj/website docs pull requests
+
+imports:
+  catalogs:
+    - reference-id: GEMARA.ONBOARDING.CTL
+
+adherence:
+  evaluation-methods:
+    - id: EV-CI
+      type: Behavioral
+      mode: Automated
+      required: true
+      description: CI runs make test and make breaking-check on every schema pull request
+    - id: EV-REVIEW
+      type: Intent
+      mode: Manual
+      description: A reviewer reads every changed guide on a docs pull request
+  assessment-plans:
+    - id: AP-CTL01-AR01
+      requirement-id: GEMARA.CTL01.AR01
+      frequency: every schema pull request
+      evaluation-methods:
+        - id: EV-CI
+          type: Behavioral
+          mode: Automated
+          required: true
+    - id: AP-CTL01-AR02
+      requirement-id: GEMARA.CTL01.AR02
+      frequency: every schema pull request
+      evaluation-methods:
+        - id: EV-REVIEW-FIXTURES
+          type: Intent
+          mode: Manual
+          description: A reviewer checks fixtures.yaml has a passing and a failing fixture for each changed constraint
+    - id: AP-CTL02-AR01
+      requirement-id: GEMARA.CTL02.AR01
+      frequency: every schema pull request
+      evaluation-methods:
+        - id: EV-CI
+          type: Behavioral
+          mode: Automated
+          required: true
+    - id: AP-CTL03-AR01
+      requirement-id: GEMARA.CTL03.AR01
+      frequency: every docs pull request
+      evaluation-methods:
+        - id: EV-REVIEW
+          type: Intent
+          mode: Manual
+    - id: AP-CTL04-AR01
+      requirement-id: GEMARA.CTL04.AR01
+      frequency: every Gemara release
+      evaluation-methods:
+        - id: EV-TYPO-TEST
+          type: Behavioral
+          mode: Manual
+          description: Put a typo in a group id and check the error names the typo as the invalid value
+  enforcement-methods:
+    - id: EM-MERGE-GATE
+      type: Gate
+      mode: Automated
+      required: true
+      description: A schema pull request can't merge until the CI checks pass
+  non-compliance: A pull request that fails a check is not merged until it is fixed, or the maintainers approve the exception on purpose (for breaking-check, with a commented .oasdiff-allow entry)

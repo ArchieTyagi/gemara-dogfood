@@ -1,0 +1,113 @@
+metadata:
+  id: GEMARA.ONBOARDING.AUDIT
+  type: AuditLog
+  gemara-version: "v1.6.0"
+  version: "0.1.0"
+  description: My review of the three evaluation logs against my proposed contributor checks policy
+  author:
+    id: archie-tyagi
+    name: Archi Tyagi
+    type: Human
+  mapping-references:
+    - id: GEMARA.ONBOARDING.POL
+      title: Gemara contributor checks policy (proposed)
+      version: "0.1.0"
+    - id: GEMARA.ONBOARDING.CTL
+      title: Gemara contributor CI controls
+      version: "0.2.0"
+    - id: GEMARA.ONBOARDING.EVAL.PR723
+      title: Evaluation log for gemara PR 723
+      version: "0.1.0"
+      url: https://github.com/ArchieTyagi/gemara-dogfood/blob/main/gemara-eval-pr723.yaml
+    - id: GEMARA.ONBOARDING.EVAL.WEBSITE.PR91
+      title: Evaluation log for website PR 91
+      version: "0.1.0"
+      url: https://github.com/ArchieTyagi/gemara-dogfood/blob/main/gemara-eval-website-pr91.yaml
+    - id: GEMARA.ONBOARDING.EVAL.V160.ERRORS
+      title: Evaluation log for v1.6.0 error messages
+      version: "0.1.0"
+      url: https://github.com/ArchieTyagi/gemara-dogfood/blob/main/gemara-eval-v1.6.0-errors.yaml
+
+target:
+  id: gemaraproj-gemara
+  name: gemaraproj/gemara and gemaraproj/website
+  type: Software
+  uri: https://github.com/gemaraproj/gemara
+
+owner:
+  responsible:
+    - name: Archi Tyagi
+      social: github.com/ArchieTyagi
+  accountable:
+    - name: Gemara maintainers
+      affiliation: OpenSSF
+
+summary: The fixture and docs checks held on the pull requests I evaluated. The error message check failed on v1.6.0. The breaking-check control has no evaluation log yet, so this audit can't say it holds.
+
+criteria:
+  - reference-id: GEMARA.ONBOARDING.POL
+    remarks: The proposed policy that sets the scope of this audit.
+  - reference-id: GEMARA.ONBOARDING.CTL
+    remarks: The control catalog each result is scored against.
+
+results:
+  - id: AR-CTL01
+    title: Schema changes were tested with fixtures
+    type: Strength
+    description: PR 723 passed make test and added one passing and one failing fixture for the new gemara-version pattern.
+    criteria-reference:
+      reference-id: GEMARA.ONBOARDING.CTL
+      entries:
+        - reference-id: GEMARA.CTL01
+    evidence:
+      - id: EV-PR723
+        type: EvaluationLog
+        description: Evaluation log for PR 723, result Passed
+        collected-at: 2026-12-12T07:32:00Z
+        source:
+          reference-id: GEMARA.ONBOARDING.EVAL.PR723
+
+  - id: AR-CTL03
+    title: The optional threat step now says what to do when skipped
+    type: Strength
+    description: Website PR 91 tells a reader who skips the threat assessment what to leave out of their control catalog.
+    criteria-reference:
+      reference-id: GEMARA.ONBOARDING.CTL
+      entries:
+        - reference-id: GEMARA.CTL03
+    evidence:
+      - id: EV-PR91
+        type: EvaluationLog
+        description: Evaluation log for website PR 91, result Passed
+        collected-at: 2026-12-12T15:45:00Z
+        source:
+          reference-id: GEMARA.ONBOARDING.EVAL.WEBSITE.PR91
+
+  - id: AR-CTL04
+    title: A wrong group name gets a backwards error
+    type: Gap
+    description: On v1.6.0, a control with group CII instead of CI gets an error that calls the list of correct names the invalid value, so a newcomer looks in the wrong place.
+    criteria-reference:
+      reference-id: GEMARA.ONBOARDING.CTL
+      entries:
+        - reference-id: GEMARA.CTL04
+    evidence:
+      - id: EV-V160-ERRORS
+        type: EvaluationLog
+        description: Evaluation log for the v1.6.0 error messages, result Failed
+        collected-at: 2026-12-12T14:09:00Z
+        source:
+          reference-id: GEMARA.ONBOARDING.EVAL.V160.ERRORS
+    recommendations:
+      - id: REC-CTL04
+        text: Report the group membership error with the reader's value as the invalid one, the way PR 678 improved duplicate-id errors. File an issue first and ask the maintainers.
+        required: true
+
+  - id: AR-CTL02
+    title: Breaking-check control not evaluated yet
+    type: Observation
+    description: There is no evaluation log for CTL02 yet. The next step is to have CI write one automatically on each schema pull request.
+    criteria-reference:
+      reference-id: GEMARA.ONBOARDING.CTL
+      entries:
+        - reference-id: GEMARA.CTL02

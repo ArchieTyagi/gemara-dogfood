@@ -1,0 +1,18 @@
+name: check
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  cue-vet:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+      - name: install cue
+        run: go install cuelang.org/go/cmd/cue@v0.18.0 && echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+      - name: cue vet every Gemara file against v1.6.0
+        run: ./check.sh
