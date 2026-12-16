@@ -1,0 +1,14 @@
+# CTL04 evidence: one control's group changed from CI to CII
+## cue vet -c -d '#ControlCatalog' github.com/gemaraproj/gemara@v1.6.0 typo-test.yaml
+_groupValidation."0": invalid value ["CI","DOCS"] (does not satisfy list.Contains("CII")):
+    ../Library/Caches/cue/mod/extract/github.com/gemaraproj/gemara@v1.6.0/controlcatalog.cue:28:47
+    ../Library/Caches/cue/mod/extract/github.com/gemaraproj/gemara@v1.6.0/controlcatalog.cue:28:30
+    ../../..typo-test.yaml:37:12
+_groupValidation."1": invalid value ["CI","DOCS"] (does not satisfy list.Contains("CII")):
+    ../Library/Caches/cue/mod/extract/github.com/gemaraproj/gemara@v1.6.0/controlcatalog.cue:28:47
+    ../Library/Caches/cue/mod/extract/github.com/gemaraproj/gemara@v1.6.0/controlcatalog.cue:28:30
+    ../../..typo-test.yaml:53:12
+_groupValidation."3": invalid value ["CI","DOCS"] (does not satisfy list.Contains("CII")):
+    ../Library/Caches/cue/mod/extract/github.com/gemaraproj/gemara@v1.6.0/controlcatalog.cue:28:47
+    ../Library/Caches/cue/mod/extract/github.com/gemaraproj/gemara@v1.6.0/controlcatalog.cue:28:30
+    ../../..typo-test.yaml:79:12

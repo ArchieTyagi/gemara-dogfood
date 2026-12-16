@@ -15,6 +15,8 @@ I found Gemara through Privateer.
 
 ## How to check them
 
+The outputs/ folder has the real output: cue vet on all six files (outputs/cue-vet-all.txt), and the backwards error behind the failing log (outputs/ctl04-backwards-error.txt), with tool versions.
+
 Check each file with cue vet against Gemara v1.6.0, for example:
 
     cue vet -c -d '#ThreatCatalog' github.com/gemaraproj/gemara@v1.6.0 gemara-threats.yaml

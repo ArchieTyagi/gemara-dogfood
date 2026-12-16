@@ -1,0 +1,23 @@
+# Tool versions
+cue version v0.18.0
+go version go1.26.5 darwin/arm64
+Gemara module: v1.6.0
+
+## cue vet -c -d '#CapabilityCatalog' github.com/gemaraproj/gemara@v1.6.0 gemara-capabilities.yaml
+ok
+
+## cue vet -c -d '#ThreatCatalog' github.com/gemaraproj/gemara@v1.6.0 gemara-threats.yaml
+ok
+
+## cue vet -c -d '#ControlCatalog' github.com/gemaraproj/gemara@v1.6.0 gemara-controls.yaml
+ok
+
+## cue vet -c -d '#EvaluationLog' github.com/gemaraproj/gemara@v1.6.0 gemara-eval-pr723.yaml
+ok
+
+## cue vet -c -d '#EvaluationLog' github.com/gemaraproj/gemara@v1.6.0 gemara-eval-website-pr91.yaml
+ok
+
+## cue vet -c -d '#EvaluationLog' github.com/gemaraproj/gemara@v1.6.0 gemara-eval-v1.6.0-errors.yaml
+ok
+
